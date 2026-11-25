@@ -3,10 +3,13 @@
   den.aspects.cli.vim = {
     meta.description = "Vim, installed per user with an hjem-managed vimrc";
 
+    nixos = {pkgs, ...}: {
+      environment.systemPackages = with pkgs; [ vim-full ];
+    };
     hjem = { pkgs, ... }: {
       # vim-full has the feature-rich build (clipboard, python, etc.) enabled;
       # plain `pkgs.vim` ships with most optional deps disabled.
-      packages = [ pkgs.vim-full ];
+      #packages = [ pkgs.vim-full ];
 
       # Relative to the user's home directory
       files.".vimrc".text = ''
