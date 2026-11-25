@@ -192,7 +192,6 @@ let
         Alt+Print { screenshot-window; }
         Mod+Escape { toggle-keyboard-shortcuts-inhibit; }
         Mod+Shift+E { quit; }
-        Mod+Shift+P { power-off-monitors; }
 
         // --- output toggle -------------------------------------------------
         // Flips HDMI-A-2 between on and off using the runtime output state,
