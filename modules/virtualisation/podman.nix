@@ -7,6 +7,7 @@
     nixos =
       { pkgs, lib, ... }:
       {
+        networking.firewall.allowedTCPPorts = [ 4430 ];
         virtualisation = {
           podman = {
             enable = true;
