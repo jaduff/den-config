@@ -47,17 +47,6 @@ nix.settings.trusted-public-keys = ["ai.cachix.org-1:N9dzRK+alWwoKXQlnn0H6aUx0lU
   services.logrotate.enable = false;
 
   
-  plusultra = {
-    system.boot = lib.mkForce disabled;
-    tools.borgbackup = enabled;
-    archetypes = {
-      server = enabled;
-      };
-    security.doas = disabled;
-    security.sudo = enabled;
-    services.wireguard.dingopaw = enabled;
-  };
-
 virtualisation.docker.daemon.settings.data-root = "/mnt/data/docker-data";
 
 

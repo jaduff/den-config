@@ -35,4 +35,7 @@
     apps.libreoffice
     services.wireguard-ignorant
   ];
+
+  den.aspects.dingopaw.includes = with den.aspects; [
+  ];
 }

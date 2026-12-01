@@ -4,7 +4,7 @@
   imports = [ inputs.den.flakeModule ];
 
 
-  den.hosts.aarch64-linux.dinogpaw.users = {
+  den.hosts.aarch64-linux.dingopaw.users = {
     jaduff.classes = [ "user" "hjem" ];
   };
 
@@ -12,17 +12,17 @@
   # den.hosts.aarch64-darwin.apple.users.tux.classes = [ "hjem" ];
 
   # host aspect
-  den.aspects.dinogpaw= {
+  den.aspects.dingopaw= {
     nixos =
       { pkgs, ... }:
       {
-        imports = [ ../../_nixos/dinogpaw/default.nix ];
+        imports = [ ../../_nixos/dingopaw/default.nix ];
   time.timeZone = "Australia/Perth";
   time.hardwareClockInLocalTime = false;
 
 	# NETWORKING
 	networking.networkmanager.enable = true;
-	networking.hostName = "dinogpaw";
+	networking.hostName = "dingopaw";
         system.stateVersion = "21.11";
 	# BOOT
 	  # Enable cross-building on the pi
