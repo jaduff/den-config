@@ -3,13 +3,6 @@
   # we can import this flakeModule even if we dont have flake-parts as input!
   imports = [ inputs.den.flakeModule ];
 
-  den.default.nixos = {
-    # remove for real host
-    #fileSystems."/".device = "/dev/fake";
-    #fileSystems."/".fsType = "auto";
-    #boot.loader.grub.enable = false;
-    system.stateVersion = "21.11";
-  };
 
   den.hosts.x86_64-linux.vm.users = {
     jaduff.classes = [ "hjem" ];
@@ -20,6 +13,7 @@
 
   # host aspect
   den.aspects.vm= {
+    system.stateVersion = "21.11";
     nixos =
       { pkgs, ... }:
       {

@@ -23,13 +23,7 @@
 	# NETWORKING
 	networking.networkmanager.enable = true;
 	networking.hostName = "dingopaw";
-        system.stateVersion = "21.11";
 	# BOOT
-	  # Enable cross-building on the pi
-	boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
-	boot.supportedFilesystems = [ "ntfs" ];
-	virtualisation.libvirtd.enable = true;
-	#  boot.binfmt.emulatedSystems = ["aarch64-linux"];
         environment.systemPackages = with pkgs; [
 	    dive
 	    podman-tui
@@ -38,7 +32,6 @@
 
       };
     includes = with den.aspects; [ 
-    system.boot
     ];
   };
 
