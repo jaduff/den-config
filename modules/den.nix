@@ -13,6 +13,8 @@
       virtualisation.podman
       tools.btop
       cli.tmux
+      tools.sops-nix
+      services.time-sync
     ];
   };
 
@@ -31,5 +33,6 @@
     apps.nextcloud
     gaming.steam
     apps.libreoffice
+    services.wireguard-ignorant
   ];
 }
