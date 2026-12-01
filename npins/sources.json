@@ -59,6 +59,19 @@
       "url": "https://github.com/feel-co/smfh/archive/d4925faa374651cf2cef35deaf02cb804de5ddeb.tar.gz",
       "hash": "sha256-AZJcuJ0bXbV3DDMQ9etZW+v7Vtdm0AVEAi/rxXbKLEo="
     },
+    "sops-nix": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "Mic92",
+        "repo": "sops-nix"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "d5abe5e53200ad48254e8e6bd95e6cef94e66577",
+      "url": "https://github.com/Mic92/sops-nix/archive/d5abe5e53200ad48254e8e6bd95e6cef94e66577.tar.gz",
+      "hash": "sha256-2p8/wnENYHU2Z79Ir/rpq+V1sMI9mSD6xGAlvlbVBUY="
+    },
     "unstable": {
       "type": "Channel",
       "name": "nixos-unstable",

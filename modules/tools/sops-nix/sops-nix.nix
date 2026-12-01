@@ -1,8 +1,8 @@
 # aspects/system/sops-nix.nix
 { inputs, ... }:
 {
-  den.aspects.sops-nix.nixos = { config, lib, pkgs, ... }: {
-    imports = [ inputs.sops-nix.nixosModules.sops ];
+  den.aspects.tools.sops-nix.nixos = { config, lib, pkgs, ... }: {
+    imports = [ "${inputs.sops-nix.outPath}/modules/sops" ];
 
     environment.systemPackages = with pkgs; [ sops ssh-to-age age ];
 
