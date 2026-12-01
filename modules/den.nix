@@ -15,6 +15,7 @@
       cli.tmux
       tools.sops-nix
       services.time-sync
+      services.ssh
     ];
   };
 
