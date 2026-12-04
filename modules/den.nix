@@ -10,7 +10,6 @@
       cli.vim
       tools.sudo
       tools.npins
-      virtualisation.podman
       tools.btop
       cli.tmux
       tools.sops-nix
@@ -23,6 +22,7 @@
 
 
   den.aspects.ignorant.includes = with den.aspects; [
+    virtualisation.podman
     desktop.desktop-services
     desktop.niri
     desktop.dms
@@ -38,5 +38,6 @@
   ];
 
   den.aspects.dingopaw.includes = with den.aspects; [
+    virtualisation.docker
   ];
 }
