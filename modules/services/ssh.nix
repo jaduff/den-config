@@ -17,6 +17,7 @@ in
         ...
       }:
       {
+        environment.systemPackages = with pkgs; [ kitt.terminfo ];
         services.openssh = {
           enable = true;
 
