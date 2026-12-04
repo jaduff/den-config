@@ -1,2 +1,2 @@
 #!/bin/sh
-sudo nixos-rebuild build --file . -A flake.nixosConfigurations.dingopaw
+sudo nixos-rebuild boot --file . -A flake.nixosConfigurations.dingopaw

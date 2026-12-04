@@ -14,10 +14,11 @@ in
       {
         config,
         lib,
+	pkgs,
         ...
       }:
       {
-        environment.systemPackages = with pkgs; [ kitt.terminfo ];
+        environment.systemPackages = with pkgs; [ kitty.terminfo ];
         services.openssh = {
           enable = true;
 
