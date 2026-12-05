@@ -1,49 +1,59 @@
-# modules/features/zsh/default.nix
-# Import via import-tree: `imports = [ (inputs.import-tree ./modules) ]` picks up ./modules.
-{ den, lib, ... }:
+# modules/cli/zsh.nix — one aspect, both halves: system (nixos) + user (hjem)
+{ den, ... }:
 {
   den.aspects.cli.zsh = {
-    description = "zsh: completion + history, no prompt or colour theming";
+    description = "zsh: enable + login shell on the host, zshrc/completion in $HOME";
 
-    # Plain aspect (not `{ user }: ...`). Parametric aspects at host scope emit
-    # class-locally on the host, where `homeManager` is inert, so home content
-    # from a `{ user, ... }` aspect never reaches Home Manager.
-    homeManager = { ... }: {
-      programs.zsh = {
-        enable = true;
+    # ---------- SYSTEM half ----------
+    nixos = { pkgs, ... }: {
+      programs.zsh.enable = true;          # installs zsh + adds it to /etc/shells
 
-        # --- keep: completion ---
-        enableCompletion = true;
+      # the piece that actually changes your login shell (/etc/passwd)
+      users.users.jaduff.shell = pkgs.zsh;
+    };
 
-        # --- optional extras: usability, not theming ---
-        autosuggestion.enable = true;
-        syntaxHighlighting.enable = true;
-        historySubstringSearch.enable = true;
+    # ---------- USER half ----------
+    # hjem has no programs.zsh module, so we ship the rc file and the packages.
+    hjem = { pkgs, ... }: {
+      packages = [
+        pkgs.zsh
+        pkgs.zsh-completions            # extra completion definitions
+        # pkgs.zsh-autosuggestions      # optional: adds coloured suggestions
+        # pkgs.zsh-syntax-highlighting  # optional: colours commands as you type
+      ];
 
-        # --- keep: history quality of life ---
-        history = {
-          size = 100000;
-          save = 100000;
-          ignoreDups = true;
-          ignoreSpace = true;
-          share = true;
-          extended = true;
-        };
+      files.".zshrc" = {
+        # if an unmanaged ~/.zshrc exists from the old snowflake config
+        clobber = true;
 
-        # Completion behaviour lives here; nothing sets PS1, colours, or a theme.
-        initContent = ''
-          # menu on first Tab, then cycle; case-insensitive matching
+        text = ''
+          # ---------------- history ----------------
+          HISTFILE=$HOME/.zsh_history
+          HISTSIZE=100000
+          SAVEHIST=100000
+          setopt HIST_IGNORE_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS \
+                 EXTENDED_HISTORY SHARE_HISTORY
+
+          # ---------------- completion ----------------
+          fpath=(${pkgs.zsh-completions}/share/zsh/site-functions $fpath)
+          autoload -Uz compinit
+          compinit -i
+
           zstyle ':completion:*' menu select
           zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
           zstyle ':completion:*' squeeze-slashes true
           zstyle ':completion:*' list-dirs-first true
+          zstyle ':completion:*' group-name ""
+          zstyle ':completion:*' format '%d'
 
-          # vi keybindings — drop these two lines if you prefer emacs
+          # ---------------- keys ----------------
           bindkey -v
-        '';
+          KEYTIMEOUT=1
 
-        # no shellAliases with `toilet`, no starship, no oh-my-zsh
-        shellAliases = { };
+          # optional extras (uncomment with the packages above):
+          # source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+          # source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+        '';
       };
     };
   };
