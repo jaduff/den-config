@@ -251,6 +251,12 @@ let
         XF86MonBrightnessDown allow-when-locked=true repeat=false {
             spawn "dms" "ipc" "call" "brightness" "decrement" "5" "";
         }
+        XF86AudioPause allow-when-locked=true repeat=false {
+            spawn "dms" "ipc" "call" "mpris" "playPause";
+        }
+        XF86AudioStop allow-when-locked=true repeat=false {
+            spawn "dms" "ipc" "call" "mpris" "pause";
+        }
     }
 
     // spawn-at-startup "xwayland-satellite"

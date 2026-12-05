@@ -38,6 +38,7 @@
     gaming.steam
     apps.libreoffice
     services.wireguard-ignorant
+    apps.graphics
   ];
 
   den.aspects.dingopaw.includes = with den.aspects; [
