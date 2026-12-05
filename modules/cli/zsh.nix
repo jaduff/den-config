@@ -18,8 +18,8 @@
       packages = [
         pkgs.zsh
         pkgs.zsh-completions            # extra completion definitions
-        # pkgs.zsh-autosuggestions      # optional: adds coloured suggestions
-        # pkgs.zsh-syntax-highlighting  # optional: colours commands as you type
+        pkgs.zsh-autosuggestions      # optional: adds coloured suggestions
+        pkgs.zsh-syntax-highlighting  # optional: colours commands as you type
       ];
 
       files.".zshrc" = {
@@ -51,8 +51,8 @@
           KEYTIMEOUT=1
 
           # optional extras (uncomment with the packages above):
-          # source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-          # source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+          source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+          source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
         '';
       };
     };
