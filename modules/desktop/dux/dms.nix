@@ -1,41 +1,44 @@
 { den, ... }:
 let
-  # Freeform JSON, merged over settings.json by Dux. Verify keys first:
-  #   dms ipc call settings get showSeconds
   dmsSettings = {
     showSeconds = true;
     barElevationEnabled = true;
   };
 in
 {
-  den.aspects.desktop.dms = {
+  den.aspects.desktop.dms = _: {
     nixos = {
       programs.dux-shell = {
-        enable = true; # package defaults to pkgs.dms-shell
-
+        enable = true;
         systemd = {
-          enable = true; # start with the session (this is the default)
+          enable = true;
           restartIfChanged = true;
-          target = "niri.service"; # bind to niri, not graphical-session.target
+          target = "niri.service";
         };
-
-        # feature toggles (all valid options at nixpkgs 26.05pre980800)
-        # enableVPN = true; # this is already the default
-        # enableSystemMonitoring = true;
-        # enableDynamicTheming = true;
-        # enableAudioWavelength = true;
-        # enableCalendarEvents = true;  # pulls in khal
       };
+
+      programs.dux-files = {
+        enable = true;
+        systemd = {
+          enable = true;              # default false — without this there is no service
+          target = "niri.service";    # requires niri via niri-session
+          restartIfChanged = true;
+        };
+        portal.enable = true;
+      };
+
+      # module has no portal.preferred / portal.desktop — do it by hand
+      xdg.portal.config.niri."org.freedesktop.impl.portal.FileChooser" = [ "dfiles" ];
+
+      xdg.mime.defaultApplications."inode/directory" = "dev.duxlabs.files.desktop";
     };
 
-  };
-    den.aspects.desktop.dms.hjem = _: {
-      # verify Dux still reads config.d/ as a drop-in dir on your version;
-      # some releases use ~/.config/DankMaterialShell/ instead of ~/.config/dms/
+    hjem = _: {
       files.".config/dms/config.d/00-nix.json" = {
         text = builtins.toJSON dmsSettings;
         clobber = true;
       };
     };
+  };
 }
 
