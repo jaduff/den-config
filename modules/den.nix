@@ -16,6 +16,7 @@
       services.time-sync
       services.ssh
       cli.zsh
+      tools.borg
     ];
   };
 
