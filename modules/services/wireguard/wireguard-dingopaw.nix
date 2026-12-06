@@ -42,7 +42,7 @@
         # --- NAT / firewall ----------------------------------------------
         networking.nat = {
           enable = true;
-          externalInterface = "eth0";
+          externalInterface = "end0";
           internalInterfaces = [ "wg0" ];
         };
 
@@ -61,26 +61,24 @@
           # delete both blocks if you want the redundant rules gone.
           postSetup = ''
             ${pkgs.iptables}/bin/iptables -t nat -A POSTROUTING \
-              -s 10.100.0.100/24 -o eth0 -j MASQUERADE
+              -s 10.100.0.100/24 -o end0 -j MASQUERADE
           '';
           postShutdown = ''
             ${pkgs.iptables}/bin/iptables -t nat -D POSTROUTING \
-              -s 10.100.0.0/24 -o eth0 -j MASQUERADE
+              -s 10.100.0.0/24 -o end0 -j MASQUERADE
           '';
 
           peers = [
-            {
-              publicKey = "xm4+XVgr8A6KgiqQbgRrJr4KJcSC//lUjcIkaif8aXE=";
-              allowedIPs = [ "10.100.0.2/32" ];
-            }
-            {
-              publicKey = "OAIZPW+WS0iCvkWxeDiMfgS3xFe9O8VKIFjaVzBS1SU=";
-              allowedIPs = [ "10.100.0.2/32" ];
-            }
-            {
-              publicKey = "CSk5h/Ip1kR8hnkV/EXo5+EN2x0YMwwnxS6xmrPHBUE=";
-              allowedIPs = [ "10.100.0.2/32" ];
-            }
+            { publicKey = "xm4+XVgr8A6KgiqQbgRrJr4KJcSC//lUjcIkaif8aXE=";  # ignorant
+              allowedIPs = [ "10.100.0.2/32" ]; }
+            { publicKey = "OAIZPW+WS0iCvkWxeDiMfgS3xFe9O8VKIFjaVzBS1SU=";  # jaduff
+              allowedIPs = [ "10.100.0.3/32" ]; }
+            { publicKey = "CSk5h/Ip1kR8hnkV/EXo5+EN2x0YMwwnxS6xmrPHBUE=";  # dingopaw
+              presharedKeyFile = config.sops.secrets.wg-psk.path;
+              allowedIPs = [ "10.100.0.4/32" ]; }
+            { publicKey = "RFtfHLRm5VmlEE2m8ONl33xTv/A3p/RNVqgJwwsn0FQ=";  # carnifex
+              presharedKeyFile = config.sops.secrets.wg-psk.path;
+              allowedIPs = [ "10.100.0.5/32" ]; }
           ];
         };
       };
