@@ -1,6 +1,6 @@
 {den, ...}:
 {
-  den.aspects.apps.graphics= {pkgs, ...}: {
+  den.aspects.apps.graphics.nixos = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [ gimp inkscape];
   };
 }

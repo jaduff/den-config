@@ -18,6 +18,7 @@
       cli.zsh
       tools.borg
       tools.network_tools
+      tools.misc
     ];
   };
 
