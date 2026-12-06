@@ -12,7 +12,7 @@
         # aspect is correct but slightly wasteful if several aspects need it —
         # hoist it to `den.default.nixos.imports` once that's the case.
         sops.secrets = {
-          wg-ignorant-private = {
+          wg-dingopaw-private = {
             sopsFile = ./wireguard-secrets.yaml; # modules/ -> project root
             owner = "jaduff";
             mode = "0400";
@@ -54,7 +54,7 @@
           ips = [ "10.100.0.1/24" ];
           listenPort = 51820;
 
-          privateKeyFile = config.sops.secrets.wg-dingopaw.path;
+          privateKeyFile = config.sops.secrets.wg-dingopaw-private.path;
 
           # NOTE: `networking.nat` already installs exactly these MASQUERADE
           # rules for `internalInterfaces`. Kept verbatim from the old module;

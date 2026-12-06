@@ -19,7 +19,7 @@ creation_rules:
           - *ignorant
           - *carnifex
           - *dingopaw
-  - path_regex: modules/nixos/services/wireguard/[^/]+\.(yaml|json|env|ini|sops)$
+  - path_regex: modules/services/wireguard/[^/]+\.(yaml|json|env|ini|sops)$
     key_groups:
       - age:
           - *jaduff
