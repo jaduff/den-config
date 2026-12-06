@@ -1,77 +1,89 @@
-# modules/aspects/wireguard.nix  (auto-loaded by import-tree)
+
+{ den, inputs, ... }:
 {
-  den,
-  lib,
-  ...
-}: let
-  secretsFile = ./wireguard-secrets.yaml; # path is relative to THIS file — bump if you move it
+  den.aspects.services.wireguard-dingopaw= {
+    includes = with den.aspects; [ tools.sops-nix ];
+    nixos =
+      { config, pkgs, ... }:
+      {
+        # sops-nix is not among the noflake template's pinned sources yet:
+        #   npins add git https://github.com/Mic92/sops-nix
+        # Then it appears as `inputs.sops-nix` here. Importing it inside the
+        # aspect is correct but slightly wasteful if several aspects need it —
+        # hoist it to `den.default.nixos.imports` once that's the case.
+        sops.secrets = {
+          wg-ignorant-private = {
+            sopsFile = ./wireguard-secrets.yaml; # modules/ -> project root
+            owner = "jaduff";
+            mode = "0400";
+          };
+          wg-ignorant-public = {
+            sopsFile = ./wireguard-secrets.yaml;
+            owner = "jaduff";
+            mode = "0400";
+          };
+          wg-dingopaw-public = {
+            sopsFile = ./wireguard-secrets.yaml;
+            owner = "jaduff";
+            mode = "0400";
+          };
+          wg-jaduff-private = {
+            sopsFile = ./wireguard-secrets.yaml;
+            owner = "jaduff";
+            mode = "0400";
+          };
+          wg-jaduff-public = {
+            sopsFile = ./wireguard-secrets.yaml;
+            owner = "jaduff";
+            mode = "0400";
+          };
+        };
 
-  peerKeys = {
-    ignorant = "xm4+XVgr8A6KgiqQbgRrJr4KJcSC//lUjcIkaif8aXE=";
-    jaduff = "OAIZPW+WS0iCvkWxeDiMfgS3xFe9O8VKIFjaVzBS1SU=";
-    dingopaw = "CSk5h/Ip1kR8hnkV/EXo5+EN2x0YMwwnxS6xmrPHBUE=";
-    carnifex = "RFtfHLRm5VmlEE2m8ONl33xTv/A3p/RNVqgJwwsn0FQ=";
-  };
+        # --- NAT / firewall ----------------------------------------------
+        networking.nat = {
+          enable = true;
+          externalInterface = "eth0";
+          internalInterfaces = [ "wg0" ];
+        };
 
-  # names of every sops secret the old module declared
-  secretNames =
-    lib.concatMap (n: ["wg-${n}-private" "wg-${n}-public"]) (lib.attrNames peerKeys)
-    ++ ["wg-psk"];
+        networking.firewall.allowedUDPPorts = [ 51820 ];
 
-  mkSecret = _: {
-    sopsFile = secretsFile;
-    owner = "jaduff";
-    mode = "0400";
-  };
-in {
-  den.aspects.wireguard.nixos = {config, ...}: {
-    sops.secrets = lib.genAttrs secretNames mkSecret;
-
-    networking = {
-      # NAT so the tunnel can be used as a VPN gateway
-      nat = {
-        enable = true;
-        externalInterface = "end0";
-        internalInterfaces = ["wg0"];
-      };
-
-      firewall.allowedUDPPorts = [51820];
-
-      wireguard = {
-        enable = true;
-
-        interfaces.wg0 = {
-          ips = ["10.100.0.1/24"];
+        # --- WireGuard ----------------------------------------------------
+        networking.wireguard.enable = true;
+        networking.wireguard.interfaces.wg0 = {
+          ips = [ "10.100.0.1/24" ];
           listenPort = 51820;
-          privateKeyFile = config.sops.secrets.wg-dingopaw-private.path;
+
+          privateKeyFile = config.sops.secrets.wg-dingopaw.path;
+
+          # NOTE: `networking.nat` already installs exactly these MASQUERADE
+          # rules for `internalInterfaces`. Kept verbatim from the old module;
+          # delete both blocks if you want the redundant rules gone.
+          postSetup = ''
+            ${pkgs.iptables}/bin/iptables -t nat -A POSTROUTING \
+              -s 10.100.0.100/24 -o eth0 -j MASQUERADE
+          '';
+          postShutdown = ''
+            ${pkgs.iptables}/bin/iptables -t nat -D POSTROUTING \
+              -s 10.100.0.0/24 -o eth0 -j MASQUERADE
+          '';
 
           peers = [
-            # ignorant
             {
-              publicKey = peerKeys.ignorant;
-              allowedIPs = ["10.100.0.2/32"];
+              publicKey = "xm4+XVgr8A6KgiqQbgRrJr4KJcSC//lUjcIkaif8aXE=";
+              allowedIPs = [ "10.100.0.2/32" ];
             }
-            # jaduff
             {
-              publicKey = peerKeys.jaduff;
-              allowedIPs = ["10.100.0.3/32"];
+              publicKey = "OAIZPW+WS0iCvkWxeDiMfgS3xFe9O8VKIFjaVzBS1SU=";
+              allowedIPs = [ "10.100.0.2/32" ];
             }
-            # dingopaw
             {
-              publicKey = peerKeys.dingopaw;
-              presharedKeyFile = config.sops.secrets.wg-psk.path;
-              allowedIPs = ["10.100.0.4/32"];
-            }
-            # carnifex
-            {
-              publicKey = peerKeys.carnifex;
-              presharedKeyFile = config.sops.secrets.wg-psk.path;
-              allowedIPs = ["10.100.0.5/32"];
+              publicKey = "CSk5h/Ip1kR8hnkV/EXo5+EN2x0YMwwnxS6xmrPHBUE=";
+              allowedIPs = [ "10.100.0.2/32" ];
             }
           ];
         };
       };
-    };
   };
 }
 

@@ -10,7 +10,7 @@
 { den, inputs, ... }:
 {
   den.aspects.services.wireguard-ignorant = {
-    include = with den.aspects; [ tools.sops-nix ];
+    includes = with den.aspects; [ tools.sops-nix ];
     nixos =
       { config, pkgs, ... }:
       {
