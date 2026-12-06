@@ -44,5 +44,6 @@
 
   den.aspects.dingopaw.includes = with den.aspects; [
     virtualisation.docker
+    services.wireguard-dingopaw
   ];
 }
