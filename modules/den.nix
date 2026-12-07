@@ -30,10 +30,12 @@
     tools.nvtop
     gaming.steam
     services.wireguard-ignorant
+    shared.desktop
   ];
 
-  den.aspects.ignorant.includes = with den.aspects; [
-    services.wireguard-carnifex
+  den.aspects.carnifex.includes = with den.aspects; [
+    shared.desktop
+    # services.wireguard-carnifex
   ];
 
   den.aspects.dingopaw.includes = with den.aspects; [

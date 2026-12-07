@@ -1,6 +1,6 @@
 {den, ...}:
 {
-  den.aspects.shared.desktop.nixos {
+  den.aspects.shared.desktop = {
     includes = with den.aspects; [
     virtualisation.podman
     desktop.desktop-services

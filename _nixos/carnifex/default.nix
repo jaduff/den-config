@@ -17,10 +17,9 @@ with lib; {
 
 nix.settings.trusted-substituters = ["https://ai.cachix.org"];
 nix.settings.trusted-public-keys = ["ai.cachix.org-1:N9dzRK+alWwoKXQlnn0H6aUx0lU/mspIoz8hMvGvbbc="];
-services.ntp.enable = true;
-home-manager.backupFileExtension = "backup";
+services.ntp.enable = false;
 
-  boot.initrd.systemd.enable = true;
+  #boot.initrd.systemd.enable = true;
   boot.supportedFilesystems = [ "ntfs" ];
   boot.plymouth.enable = true;
   boot.plymouth.theme = "breeze";
@@ -60,7 +59,6 @@ virtualisation.libvirtd.enable = true;
 #      vfioIds = ["1002:67df" "1002:aaf0"];
 #      machineUnits = ["machine-qemu\\x2d1\\x2dwin10.scope"];
 #    };
-  };
 
   # WiFi is typically unused on the desktop. Enable this service
   # if it's no longer only using a wired connection.
