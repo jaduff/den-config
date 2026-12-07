@@ -26,20 +26,14 @@
 
 
   den.aspects.ignorant.includes = with den.aspects; [
-    virtualisation.podman
-    desktop.desktop-services
-    desktop.niri
-    desktop.dms
-    desktop.kitty
-    apps.telegram-desktop
-    apps.veracrypt
     ai.ollama
     tools.nvtop
-    apps.nextcloud
     gaming.steam
-    apps.libreoffice
     services.wireguard-ignorant
-    apps.graphics
+  ];
+
+  den.aspects.ignorant.includes = with den.aspects; [
+    services.wireguard-carnifex
   ];
 
   den.aspects.dingopaw.includes = with den.aspects; [
