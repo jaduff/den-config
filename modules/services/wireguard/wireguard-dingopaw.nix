@@ -37,6 +37,11 @@
             owner = "jaduff";
             mode = "0400";
           };
+          wg-psk = {
+            sopsFile = ./wireguard-secrets.yaml;
+            owner = "jaduff";
+            mode = "0400";
+          };
         };
 
         # --- NAT / firewall ----------------------------------------------
