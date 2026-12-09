@@ -12,8 +12,13 @@
         # aspect is correct but slightly wasteful if several aspects need it —
         # hoist it to `den.default.nixos.imports` once that's the case.
         sops.secrets = {
+          wg-psk = {
+            sopsFile = ./wireguard-secrets.yaml;
+            owner = "jaduff";
+            mode = "0400";
+          };
           wg-dingopaw-private = {
-            sopsFile = ./wireguard-secrets.yaml; # modules/ -> project root
+            sopsFile = ./wireguard-secrets.yaml; 
             owner = "jaduff";
             mode = "0400";
           };
@@ -33,11 +38,6 @@
             mode = "0400";
           };
           wg-jaduff-public = {
-            sopsFile = ./wireguard-secrets.yaml;
-            owner = "jaduff";
-            mode = "0400";
-          };
-          wg-psk = {
             sopsFile = ./wireguard-secrets.yaml;
             owner = "jaduff";
             mode = "0400";
