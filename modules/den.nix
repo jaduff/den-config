@@ -31,6 +31,7 @@
     gaming.steam
     services.wireguard-ignorant
     shared.desktop
+    apps.llama-cpp
   ];
 
   den.aspects.carnifex.includes = with den.aspects; [
