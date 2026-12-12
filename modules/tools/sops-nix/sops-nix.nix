@@ -9,10 +9,8 @@
     sops = {
       defaultSopsFile = ./secrets.yaml;
       defaultSopsFormat = "yaml";
-      age.sshKeyPaths = lib.mkForce [
-        "/etc/ssh/ssh_host_ed25519_key"
-        "/home/jaduff/.ssh/id_ed25519"
-      ];
+      age.keyFile = "/var/lib/sops-nix/key.txt";
+      useSystemdActivation = false;
     };
   };
 }
