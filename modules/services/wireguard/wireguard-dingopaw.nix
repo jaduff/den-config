@@ -42,16 +42,6 @@
             owner = "jaduff";
             mode = "0400";
           };
-          wg-phone-private= {
-            sopsFile = ./wireguard-secrets.yaml;
-            owner = "jaduff";
-            mode = "0400";
-          };
-          wg-phone-public = {
-            sopsFile = ./wireguard-secrets.yaml;
-            owner = "jaduff";
-            mode = "0400";
-          };
         };
 
         # --- NAT / firewall ----------------------------------------------
@@ -76,7 +66,7 @@
           # delete both blocks if you want the redundant rules gone.
           postSetup = ''
             ${pkgs.iptables}/bin/iptables -t nat -A POSTROUTING \
-              -s 10.100.0.100/24 -o end0 -j MASQUERADE
+              -s 10.100.0.0/24 -o end0 -j MASQUERADE
           '';
           postShutdown = ''
             ${pkgs.iptables}/bin/iptables -t nat -D POSTROUTING \
@@ -93,6 +83,9 @@
             { publicKey = "loe8I+1PhnWNC5QbCDYiSCZNotIz0DhEKB2HPs2xTg4=";  # carnifex
               presharedKeyFile = config.sops.secrets.wg-psk.path;
               allowedIPs = [ "10.100.0.5/32" ]; }
+            { publicKey = "xoSyFUeMK/IU9Sx7rt+09ox8Z78yOuy8Jj2+ONa6mkI=";  # phone
+              presharedKeyFile = config.sops.secrets.wg-psk.path;
+              allowedIPs = [ "10.100.0.4/32" ]; }
           ];
         };
       };
