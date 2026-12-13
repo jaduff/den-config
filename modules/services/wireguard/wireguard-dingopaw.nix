@@ -90,9 +90,6 @@
             { publicKey = "5N0ifAd7ZY7woclQS9arHErt+zJYnnwKq+MSCD/7yG0=";  # jaduff
               presharedKeyFile = config.sops.secrets.wg-psk.path;
               allowedIPs = [ "10.100.0.3/32" ]; }
-            { publicKey = "I8uAvieTpKpptLgHtK9wvjn4YhKm5IxR1Sm8pkaB4zs=";  # dingopaw
-              presharedKeyFile = config.sops.secrets.wg-psk.path;
-              allowedIPs = [ "10.100.0.4/32" ]; }
             { publicKey = "loe8I+1PhnWNC5QbCDYiSCZNotIz0DhEKB2HPs2xTg4=";  # carnifex
               presharedKeyFile = config.sops.secrets.wg-psk.path;
               allowedIPs = [ "10.100.0.5/32" ]; }
