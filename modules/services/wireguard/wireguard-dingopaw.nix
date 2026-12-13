@@ -42,6 +42,16 @@
             owner = "jaduff";
             mode = "0400";
           };
+          wg-phone-private= {
+            sopsFile = ./wireguard-secrets.yaml;
+            owner = "jaduff";
+            mode = "0400";
+          };
+          wg-phone-public = {
+            sopsFile = ./wireguard-secrets.yaml;
+            owner = "jaduff";
+            mode = "0400";
+          };
         };
 
         # --- NAT / firewall ----------------------------------------------
@@ -74,14 +84,16 @@
           '';
 
           peers = [
-            { publicKey = "xm4+XVgr8A6KgiqQbgRrJr4KJcSC//lUjcIkaif8aXE=";  # ignorant
+            { publicKey = "rEafT4pDBGfrK4IRHNAZabCcsshpb8YLWoEPkucLcjw=";  # ignorant
+              presharedKeyFile = config.sops.secrets.wg-psk.path;
               allowedIPs = [ "10.100.0.2/32" ]; }
-            { publicKey = "OAIZPW+WS0iCvkWxeDiMfgS3xFe9O8VKIFjaVzBS1SU=";  # jaduff
+            { publicKey = "5N0ifAd7ZY7woclQS9arHErt+zJYnnwKq+MSCD/7yG0=";  # jaduff
+              presharedKeyFile = config.sops.secrets.wg-psk.path;
               allowedIPs = [ "10.100.0.3/32" ]; }
-            { publicKey = "CSk5h/Ip1kR8hnkV/EXo5+EN2x0YMwwnxS6xmrPHBUE=";  # dingopaw
+            { publicKey = "I8uAvieTpKpptLgHtK9wvjn4YhKm5IxR1Sm8pkaB4zs=";  # dingopaw
               presharedKeyFile = config.sops.secrets.wg-psk.path;
               allowedIPs = [ "10.100.0.4/32" ]; }
-            { publicKey = "RFtfHLRm5VmlEE2m8ONl33xTv/A3p/RNVqgJwwsn0FQ=";  # carnifex
+            { publicKey = "loe8I+1PhnWNC5QbCDYiSCZNotIz0DhEKB2HPs2xTg4=";  # carnifex
               presharedKeyFile = config.sops.secrets.wg-psk.path;
               allowedIPs = [ "10.100.0.5/32" ]; }
           ];
