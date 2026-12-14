@@ -1,7 +1,9 @@
 { den, lib, ... }:
 {
 
+
   den.default = {
+    nixos.nix.settings.experimental-features = [ "nix-command" "flakes" ];
     nixos.system.nixos.tags = [ "den" ];
     includes = with den.aspects; [
       tools.git
