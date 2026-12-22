@@ -7,6 +7,7 @@
     # ---------- SYSTEM half ----------
     nixos = { pkgs, ... }: {
       programs.zsh.enable = true;          # installs zsh + adds it to /etc/shells
+      programs.zsh.enableGlobalCompInit = false;
 
       # the piece that actually changes your login shell (/etc/passwd)
       users.users.jaduff.shell = pkgs.zsh;
@@ -36,8 +37,15 @@
 
           # ---------------- completion ----------------
           fpath=(${pkgs.zsh-completions}/share/zsh/site-functions $fpath)
+
+          # fpath=(... zsh-completions ...) stays above this
+          zshcache=''${XDG_CACHE_HOME:-$HOME/.cache}/zsh
+          mkdir -p $zshcache
           autoload -Uz compinit
-          compinit -i
+          compinit -iC -d $zshcache/zcompdump
+          [[ -s $zshcache/zcompdump && ( ! -e $zshcache/zcompdump.zwc || $zshcache/zcompdump -nt $zshcache/zcompdump.zwc ) ]] \
+            && zcompile $zshcache/zcompdump
+
 
           zstyle ':completion:*' menu select
           zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
