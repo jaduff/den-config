@@ -37,7 +37,9 @@
   ];
 
   den.aspects.carnifex.includes = with den.aspects; [
+    services.wireguard-carnifex
     shared.desktop
+    gaming.steam
     # services.wireguard-carnifex
   ];
 
