@@ -25,11 +25,14 @@
           privateKeyFile = config.sops.secrets.wg-carnifex-private.path;
           # no listenPort, no NAT, no iptables: carnifex is the dialer
 
+          dns = [ "192.168.4.66" ];
           peers = [{
-            publicKey = "RI8uAvieTpKpptLgHtK9wvjn4YhKm5IxR1Sm8pkaB4zs=";   # see below
+            publicKey = "I8uAvieTpKpptLgHtK9wvjn4YhKm5IxR1Sm8pkaB4zs=";   # see below
             presharedKeyFile = config.sops.secrets.wg-psk.path;
-            endpoint = "dingopaw:51820";
-            allowedIPs = [ "10.100.0.0/24" ];
+            endpoint = "dingopaw.link:51820";
+            allowedIPs = [
+              "10.100.0.0/24"
+              "192.168.4.0/24" ];
             persistentKeepalive = 25;
           }];
         };
