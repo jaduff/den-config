@@ -21,6 +21,7 @@
       tools.borg
       tools.network_tools
       tools.misc
+      tools.borg
     ];
   };
 
