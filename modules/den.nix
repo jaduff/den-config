@@ -34,6 +34,7 @@
     services.wireguard-ignorant
     shared.desktop
     apps.llama-cpp
+    services.printing
   ];
 
   den.aspects.carnifex.includes = with den.aspects; [
