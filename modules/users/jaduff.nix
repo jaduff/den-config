@@ -30,5 +30,6 @@
   };
   den.aspects.ignorant.provides.jaduff.hjem = den.aspects.apps.nextcloud-hjem.hjem;
   den.aspects.carnifex.excludes = [ den.aspects.ai.oterm ];
+  den.aspects.dingopaw.excludes = [ den.aspects.ai.oterm ];
 
 }
