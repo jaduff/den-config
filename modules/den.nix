@@ -37,6 +37,7 @@
   ];
 
   den.aspects.carnifex.includes = with den.aspects; [
+    ai.ollama
     services.wireguard-carnifex
     shared.desktop
     gaming.steam
