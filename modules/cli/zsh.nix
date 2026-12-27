@@ -54,9 +54,24 @@
           zstyle ':completion:*' group-name ""
           zstyle ':completion:*' format '%d'
 
-          # ---------------- keys ----------------
+ # ----- keys -----
           bindkey -v
           KEYTIMEOUT=1
+
+          # bindkey -v drops zle's terminfo-derived bindings (they live in the
+          # emacs keymap), so Home/End/Delete must be bound in the vi keymaps.
+          for _km in viins vicmd; do
+            bindkey -M $_km '\e[H'  beginning-of-line
+            bindkey -M $_km '\eOH' beginning-of-line
+            bindkey -M $_km '\e[F'  end-of-line
+            bindkey -M $_km '\eOF' end-of-line
+            bindkey -M $_km '\e[3~' delete-char
+            bindkey -M $_km '\e[5~' up-line-or-history
+            bindkey -M $_km '\e[6~' down-line-or-history
+            bindkey -M $_km '\e[1;5D' backward-word
+            bindkey -M $_km '\e[1;5C' forward-word
+          done
+          unset _km
 
           # optional extras (uncomment with the packages above):
           source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
