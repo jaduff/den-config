@@ -1,5 +1,9 @@
-{ den, ... }:
+{ den, inputs, ... }:
 let
+  unstable = import inputs.unstable {
+    system = "x86_64-linux";
+    config.allowUnfree = true;
+  };
   dmsSettings = {
     showSeconds = true;
     barElevationEnabled = true;
@@ -10,6 +14,7 @@ in
     nixos = {
       programs.dux-shell = {
         enable = true;
+        package = unstable.dux-shell;
         systemd = {
           enable = true;
           restartIfChanged = true;

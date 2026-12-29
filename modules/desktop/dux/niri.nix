@@ -223,7 +223,7 @@ let
             spawn "dms" "ipc" "call" "processlist" "focusOrToggle";
         }
         Mod+Alt+L hotkey-overlay-title="Lock Screen" {
-            spawn "dms" "ipc" "call" "lock" "lock";
+            spawn "dms" "ipc" "call" "lock" "lockAndOutputsOff";
         }
 
         // --- hardware keys -------------------------------------------------
@@ -277,6 +277,14 @@ in
 {
   den.aspects.desktop.niri = {
     nixos = { pkgs, ... }: {
+      services.logind.settings.Login = {
+        HandleLidSwitch = "suspend";
+        HandleLidSwitchExternPower = "suspend";
+        HandleLidSwitchDocked = "ignore";
+        HandlePowerKey = "suspend";
+        HandleSuspendKey = "suspend";
+        IdleAction = "ignore";
+      };
       programs.niri = {
         enable = true;
         package = niriPkgOf pkgs;
