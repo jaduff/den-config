@@ -7,6 +7,7 @@ let
   dmsSettings = {
     showSeconds = true;
     barElevationEnabled = true;
+    lockBeforeSuspend = true;
   };
 in
 {
